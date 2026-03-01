@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" init-page-loader>
+
+<head>
+   <meta charset="UTF-8">
+   <style>
+      /* Миттєвий фон для всього вікна */
+      html {
+         background-color: #292F36;
+      }
+
+      html:not([init-page-loader="ready"]) body {
+         opacity: 0 !important;
+         overflow: hidden !important;
+         visibility: hidden !important;
+      }
+
+      html[init-page-loader="ready"] body {
+         opacity: 1;
+         overflow: visible;
+         transition: opacity 0.4s ease;
+         visibility: visible;
+      }
+
+      /* Стиль прогрес-бару (щоб не чекати завантаження файлу CSS) */
+      #loader-progress-bar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         height: 2px;
+         background-color: #00ADB5;
+         z-index: 100100;
+         width: 0%;
+         transition: width 0.4s ease, opacity 0.3s ease;
+         box-shadow: 0 0 10px #0C73B8;
+      }
+   </style>
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+   <title>Works</title>
+</head>
+
+<body>
+   <div class="wrapper">
+      <header class="header">
+         <div class="header__container">
+            <div class="header__inner">
+               <a href="./index.html" class="header__logo logo">
+                  <div class="icon-logo">
+                     <span class="icon-logo__bracket-left"></span>
+                     <span class="icon-logo__letter-v"></span>
+                     <span class="icon-logo__slash"></span>
+                     <span class="icon-logo__letter-t"></span>
+                     <span class="icon-logo__bracket-right"></span>
+                  </div>
+               </a>
+               <nav class="header__menu menu-header menu-dropdown">
+                  <ul class="menu-header__list menu-dropdown__list">
+                     <li class="menu-header__item menu-dropdown__item">
+                        <a href="./about.html" target="_blank" class="menu-header__link">About</a>
+                     </li>
+                     <li class="menu-header__item menu-dropdown__item">
+                        <a href="./works.html" target="_blank" class="menu-header__link">Work</a>
+                     </li>
+                     <li class="menu-header__item menu-dropdown__item">
+                        <a href="./skills.html" target="_blank" class="menu-header__link">Skills</a>
+                     </li>
+                     <li class="menu-header__item menu-dropdown__item">
+                        <a href="./contacts.html" target="_blank" class="menu-header__link">Contacts</a>
+                     </li>
+                     <li class="menu-header__item menu-dropdown__item menu-dropdown__item--submenu">
+                        <a href="#"
+                           class="menu-header__link menu-header__link--submenu menu-dropdown__link menu-header__link--icon-chevron">
+                           Pages</a>
+                        <ul class="menu-dropdown__submenu submenu-dropdown">
+                           <li class="submenu-dropdown__item">
+                              <a href="https://valstudiodev.github.io/accordion-menu/" target="_blank"
+                                 class="submenu-dropdown__link">Accordion-menu</a>
+                           </li>
+                           <li class="submenu-dropdown__item">
+                              <a href="https://valstudiodev.github.io/dropdowne-menu/" target="_blank"
+                                 class="submenu-dropdown__link">Dropdowne-menu</a>
+                           </li>
+                           <li class="submenu-dropdown__item">
+                              <a href="https://valstudiodev.github.io/animation/" target="_blank"
+                                 class="submenu-dropdown__link">Animation</a>
+                           </li>
+                        </ul>
+                     </li>
+                  </ul>
+               </nav>
+               <div class="header__media media-social">
+                  <a target="_blank" href="https://www.linkedin.com/in/valentyn-tkachenko/"
+                     class="media-social__link media-social__linkedin">
+                     <svg>
+                        <use href="/src/assets/icons/symbol-defs.svg#icon-linkedin-with-circle"></use>
+                     </svg>
+                     <span>Linkedin</span>
+                  </a>
+                  <a target="_blank" href="https://t.me/Tkach06"
+                     class="media-social__link media-social__telegram media-social__telegram--icon-telegram">Telegram</a>
+                  <a target="_blank" href="https://github.com/valstudiodev"
+                     class="media-social__link media-social__github media-social__github--icon-github">Github</a>
+               </div>
+               <button class="icon-menu">
+                  <span></span>
+               </button>
+            </div>
+         </div>
+      </header>
+
+      <main class="page-work">
+         <section class="page-work__projects projects-page">
+            <div class="projects-page__container">
+               <div class="projects-page__inner">
+                  <div class="projects-page__header block-header block-header--works  block-header--margin">
+                     <svg class="block-header__scroll mouse-scroll">
+                        <use href="/src/assets/icons/symbol-defs.svg#icon-scroll"></use>
+                     </svg>
+                     <h2 class="block-header__title">My <span>projects</span></h2>
+                     <div class="block-header__text">
+                        <p>I had the pleasure of working with these awesome projects</p>
+                     </div>
+                  </div>
+
+                  <div class="filter" data-filter data-visible="4" data-step="2" data-scroll-offset="300">
+                     <nav class="filter__controls" data-filter-controls>
+                        <ul class="filter__menu menu-filter">
+                           <li class="menu-filter__item">
+                              <button type="button" class="menu-filter__button is-active"
+                                 data-filter-btn="all">All</button>
+                           </li>
+                           <li class="menu-filter__item">
+                              <button type="button" class="menu-filter__button" data-filter-btn="food">Food &
+                                 Beverage</button>
+                           </li>
+                           <li class="menu-filter__item">
+                              <button type="button" class="menu-filter__button"
+                                 data-filter-btn="showcase">Showcase</button>
+                           </li>
+                           <li class="menu-filter__item">
+                              <button type="button" class="menu-filter__button"
+                                 data-filter-btn="services">Services</button>
+                           </li>
+                           <li class="menu-filter__item">
+                              <button type="button" class="menu-filter__button" data-filter-btn="best">Best</button>
+                           </li>
+                        </ul>
+                     </nav>
+
+                     <div class="filter__body" data-filter-grid>
+                        <!-- fekra -->
+                        <article class="card" data-filter-item data-category="all best">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/fekra.png" alt="card image">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">Fekra<span> - is a modern design-focused landing page.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project presents the company’s story and team.
+                                       The design emphasizes modern aesthetics and creative visual presentation.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/fekra/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/fekra.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- vine-rouge -->
+                        <article class="card" data-filter-item data-category="all best">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/vineRouge.png" alt="card image">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">Vin Rouge <span> - is a modern winery website featuring brand
+                                       history, a gallery, and events.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on atmosphere, visual storytelling, and winery experiences.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/vine-rouge/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/vine-rouge.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- blossomia -->
+                        <article class="card" data-filter-item data-category="all services">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/blossomia.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">Blossomia <span> - is a bright landing page for a flower
+                                       shop.</span></h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on clean layout, modern visuals, and responsive design.
+                                       Built with extensive use of Flexbox and CSS Grid for flexible and well-structured
+                                       layouts.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/blossomia/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/blossomia.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- medicine -->
+                        <article class="card" data-filter-item data-category="all services">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/medicine.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">medicine <span> - is a landing page for a medical
+                                       clinic.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The main focus is on an appointment booking form.
+                                       The interface is clean, clear, and patient-oriented.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/medicine/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/medicine.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- e-scooter -->
+                        <article class="card" data-filter-item data-category="all showcase">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/e-scooter.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">e-scooter <span> - is a landing page for selling modern
+                                       electric
+                                       scooters.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The main focus is on animations and smooth element reveal effects.
+                                       The project delivers a dynamic and modern user experience.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/e-scooter/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/e-scooter.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- taste-eat -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/taste-eat.webp" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">taste-eat <span> - is a modern restaurant website with a menu
+                                       and brand story.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The main focus is on responsive design and a table reservation form.
+                                       The interface is clean, user-friendly, and easy to navigate.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/projectTasteEat/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/projectTasteEat.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- meta-v -->
+                        <article class="card" data-filter-item data-category="all showcase">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/meta-v.webp" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">meta-v<span> - is a vibrant website for VR gaming.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on visual effects and dynamic content presentation.
+                                       The design is bold, modern, and engaging.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/metaV/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/metaV.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- mixlab -->
+                        <article class="card" data-filter-item data-category="all services">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/mixlab.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">mixlab<span> - is a landing page for a veterinary
+                                       pharmacy.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on clear presentation of products and services.
+                                       The design is simple, modern, and user-friendly.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/mixlab/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/mixlab.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- woodendot -->
+                        <article class="card" data-filter-item data-category="all services">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/woodendot.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">woodendot<span> - is a landing page for a modern furniture
+                                       store
+                                       with creative design.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on visual product presentation and clean composition.
+                                       The design is minimalist and stylish.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/woodendot/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/woodendot.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- bean-scene -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/bean-scene.webp" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">bean-scene<span> - is a coffee landing page designed for online
+                                       ordering.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on product presentation and an easy ordering flow.
+                                       The design is warm, modern, and visually appealing.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/beanScene/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/beanScene.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- keithston -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/keithston.webp" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">keithston<span> - is a landing page for a café, confectionery,
+                                       and bakery.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The website allows users to order pastries and desserts online.
+                                       The focus is on easy ordering and appealing product presentation.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/keithston/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/keithston.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- toy-store -->
+                        <article class="card" data-filter-item data-category="all services">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/toy-store.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">toy-store<span> - is a landing page for an online children’s
+                                       toy
+                                       store.</span>
+                                 </h3>
+                                 <div class="card__text">
+                                    <p>The project focuses on colorful product presentation and simple navigation.
+                                       The design is friendly and easy to use for both parents and kids.
+                                    </p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/toyStore/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/toyStore.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- foodi -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/foodi.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">foodi</h3>
+                                 <div class="card__text">
+                                    <p>A modern web experience using motion and neon design.</p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/project-foodi/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/project-foodi.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- spoon -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/spoon.png" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">spoon</h3>
+                                 <div class="card__text">
+                                    <p>A modern web experience using motion and neon design.</p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/project-spoon/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/project-spoon.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                        <!-- late-cafe -->
+                        <article class="card" data-filter-item data-category="all food">
+                           <div class="card__inner">
+                              <div class="card__image">
+                                 <img src="/src/assets/img/works/late-cafe.webp" alt="image work">
+                                 <button class="arrow-point arrow-point--icon-arrow-up"></button>
+                              </div>
+                              <div class="card__content">
+                                 <h3 class="card__title">late-cafe</h3>
+                                 <div class="card__text">
+                                    <p>A modern web experience using motion and neon design.</p>
+                                 </div>
+                                 <div class="card__buttons">
+                                    <a href="https://valstudiodev.github.io/late-cafe/" target="_blank"
+                                       class="button-active button-active--demo"><span>demo</span></a>
+                                    <a href="https://github.com/valstudiodev/late-cafe.git" target="_blank"
+                                       class="button-active button-active--code"><span>code</span></a>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                     </div>
+
+                     <div class="filter__footer footer-filter" data-filter-more>
+                        <button class="footer-filter__button btn-action-more" data-filter-more-btn="more">View
+                           more</button>
+                        <button class="footer-filter__button btn-action-less" data-filter-more-btn="less" hidden>Show
+                           less</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+      </main>
+
+      <aside class="page-intro intro">
+         <div class="intro__container intro__container--anim" data-threshold="0.3">
+            <div class="intro__header">
+               <div class="intro__content">
+                  <span class="intro__label">Got a project in mind?</span>
+                  <h2 class="intro__title">Let’s make your <br> <span>Website unforgettable</span></h2>
+                  <div class="intro__text">
+                     <p>Modern, responsive, and visually clean websites that reflect your vision and keep users
+                        engaged.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <button type="button" id="open-btn-modal"
+               class="intro__button intro__button--anim button-figure button-figure--green open-btn-modal">
+               Send me a message
+            </button>
+         </div>
+      </aside>
+
+      <footer class="footer">
+         <div class="footer__body body-footer">
+            <div class="body-footer__container">
+               <div class="body-footer__menu menu-footer">
+                  <ul class="menu-footer__list menu-footer__list--anim" data-threshold="0.1" data-step="200">
+                     <li class="menu-footer__item anim-child">
+                        <a href="./index.html" class="menu-footer__link menu-footer__link--icon-home">Home</a>
+                     </li>
+                     <li class="menu-footer__item anim-child">
+                        <a target="_blank" href="./about.html"
+                           class="menu-footer__link menu-footer__link--icon-user">About me
+                        </a>
+                     </li>
+                     <li class="menu-footer__item anim-child">
+                        <a target="_blank" href="./contacts.html"
+                           class="menu-footer__link menu-footer__link--icon-phone">Contact</a>
+                     </li>
+                  </ul>
+               </div>
+               <address class="body-footer__social social-footer">
+                  <ul class="social-footer__list social-footer__list--anim" data-threshold="0.1" data-step="200">
+                     <li class="social-footer__item anim-child">
+                        <a target="_blank" href="https://t.me/Tkach06"
+                           class="social-footer__link social-footer__link--icon-telegram"></a>
+                     </li>
+                     <li class="social-footer__item anim-child">
+                        <a target="_blank" href="https://discord.gg/dpDqppvm"
+                           class="social-footer__link social-footer__link--icon-discord"></a>
+                     </li>
+                     <li class="social-footer__item anim-child">
+                        <a target="_blank" href="https://wa.me/0973906454"
+                           class="social-footer__link social-footer__link--icon-watsup"></a>
+                     </li>
+                     <li class="social-footer__item anim-child">
+                        <a target="_blank" href="https://m.me/@valentyn.tkachenko"
+                           class="social-footer__link social-footer__link--icon-fb"></a>
+                     </li>
+                  </ul>
+               </address>
+            </div>
+         </div>
+         <div class="footer__bottom bottom-footer">
+            <div class="bottom-footer__container">
+               <div class="bottom-footer__copiright">
+                  <p>&copy; <span>2025 - 2026</span> | <strong>Valentyn Tkachenko</strong> | Crafted
+                     in code &
+                     creativity ⚡</p>
+               </div>
+               <div class="bottom-footer__terms">
+                  <a href="./terms.html">Terms of Use</a> |
+                  <a href="./policy.html">Privacy Policy</a>
+               </div>
+            </div>
+         </div>
+      </footer>
+
+      <div class="sheet-overlay"></div>
+
+      <div class="sheet">
+         <div class="sheet__handle"></div>
+         <div class="sheet__body"></div>
+      </div>
+
+      <div id="modal-overlay" class="modal-overlay">
+         <div id="modal-content" class="modal-window">
+         </div>
+      </div>
+
+      <div id="status-overlay" class="status-overlay">
+         <div class="status-modal-content">
+            <p class="status-text" id="status-text"></p>
+         </div>
+      </div>
+
+      <script type="module" src="/src/main.js"></script>
+   </div>
+</body>
+
+</html>

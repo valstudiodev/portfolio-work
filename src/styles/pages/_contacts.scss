@@ -1,0 +1,234 @@
+@use '../settings/settings' as *;
+@use '../settings/_mixins.scss' as *;
+
+
+.contacts-page {
+   background-color: $bgPrimary;
+   @include adaptiveValue('padding-top', 350, 130);
+   @include adaptiveValue('padding-bottom', 120, 50);
+
+   // .contacts-page__container
+   &__container {
+      position: relative;
+      display: flex;
+      gap: toRem(50);
+      opacity: 0;
+      scale: 0.2;
+      transform-origin: bottom;
+      transition: opacity 1.2s, scale 1.2s;
+
+      [init-page-loader="ready"] & {
+         opacity: 1;
+         scale: 1;
+      }
+
+      &::before {
+         content: "";
+         position: absolute;
+         top: -30%;
+         right: 30%;
+         background: url("/src/assets/img/png/keyboard.webp") 0 0 / cover no-repeat;
+         width: toRem(160);
+         height: toRem(125);
+      }
+
+      &::after {
+         content: "";
+         position: absolute;
+         bottom: -10%;
+         right: 10%;
+         background: url("/src/assets/img/png/mail.webp") 100% / cover no-repeat;
+         width: toRem(60);
+         aspect-ratio: 1;
+      }
+
+      @media (max-width: toEm(1250)) {
+         //   flex-wrap: wrap;
+      }
+
+      @media (max-width: toEm(740)) {
+         flex-direction: column;
+
+         &::before,
+         &::after {
+            display: none;
+         }
+      }
+   }
+
+   // .contacts-page__content
+   &__content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1 1 50%;
+      @include adaptiveValue('gap', 50, 25);
+
+      &::before {
+         content: "";
+         position: absolute;
+         top: 50%;
+         left: 10%;
+         background: url("/src/assets/img/png/arrow.webp") 0 0 / cover no-repeat;
+         width: toRem(150);
+         height: toRem(170);
+
+         @media (max-width: toEm($mobile)) {
+            display: none;
+         }
+      }
+   }
+
+   &__form {
+      flex: 1 1 50%;
+      // @include adaptiveValue('padding',20,5);
+      // overflow: hidden;
+      // max-width: 100%;
+   }
+
+   // .contacts-page__title
+   &__title {
+      @include adaptiveValue('font-size', 64, 40);
+      font-weight: 700;
+      max-width: toRem(650);
+      // text-align: center;
+
+      span {
+         color: $brandDark;
+      }
+   }
+
+   // .contacts-page__image
+   &__image {
+      position: relative;
+      width: toRem(255);
+      height: toRem(348);
+
+      &::after {
+         content: "";
+         position: absolute;
+         bottom: percent(-15,348);
+         left: 0;
+         background-color: rgba(0, 0, 0, 0.5);
+         width: 70%;
+         height: percent(20, 348);
+         border-radius: 60%;
+         z-index: -1;
+      }
+
+      img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+      }
+   }
+}
+
+.form-contact {
+   // position: relative;
+   align-items: start;
+   gap: toRem(24);
+
+   // .form-contacts__top
+   &__fields {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      @include adaptiveValue('row-gap', 24, 12);
+      @include adaptiveValue('column-gap', 24, 12);
+      @include adaptiveValue('margin-bottom', 24, 12);
+
+      @media (max-width: toEm(1250)) {
+         flex-direction: column;
+      }
+   }
+
+   // .form-contacts__field
+   &__field {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(10);
+      width: 100%;
+   }
+
+   &__input {
+      background-color: rgba(57, 62, 70, 0.5);
+      border-radius: toRem(16);
+      line-height: 150%;
+      padding-block: toRem(16);
+      // padding-inline-start: toRem(24);
+      @include adaptiveValue('padding-inline-start',24,10);
+      font-size: toRem(16);
+      font-weight: 300;
+      color: $white;
+      width: 100%;
+      min-width: 0;
+
+      &::placeholder {
+         opacity: 1;
+         transition: opacity 0.3s;
+         font-weight: 700;
+      }
+
+      &:focus {
+         outline: none;
+         box-shadow: 0 0 0 2px $brandDark;
+         &::placeholder {
+            opacity: 0;
+         }
+      }
+   }
+
+   &__button {
+      @media (max-width: toEm(440)) {
+         width: 100%;
+         justify-content: center;
+      }
+   }
+
+   &__area {
+      background-color: rgba(57, 62, 70, 0.5);
+      border-radius: toRem(16);
+      min-height: toRem(280);
+      font-size: toRem(16);
+      font-weight: 300;
+      @include adaptiveValue('padding-block',16,10);
+      @include adaptiveValue('padding-inline',24,10);
+      resize: none;
+      color: $white;
+
+      &::placeholder {
+         opacity: 1;
+         transition: opacity 0.3s;
+         font-weight: 700;
+      }
+
+      &:focus {
+         &::placeholder {
+            opacity: 0;
+         }
+       }
+   }
+
+   // .form-contacts__text
+   &__text {
+      gap: toRem(10);
+      @include adaptiveValue('margin-bottom', 24, 12);
+   }
+}
+
+textarea {
+   &.form-contact__area {
+      &:focus {
+         outline: none;
+         box-shadow: 0 0 0 2px $brandDark;
+      }
+   }
+}
+
+input:invalid {
+   box-shadow: none;
+   outline: none;
+}
