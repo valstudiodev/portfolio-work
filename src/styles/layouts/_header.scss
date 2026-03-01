@@ -345,7 +345,7 @@
    min-width: toRem(180);
    z-index: 10;
    padding: toRem(20);
-   border-radius: toRem(20);
+   border-radius: toRem(10);
 
    @media (max-width: toEm(650)) {
       left: 50%;

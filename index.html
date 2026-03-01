@@ -74,9 +74,6 @@
                         <a href="./works.html" target="_blank" class="menu-header__link">Work</a>
                      </li>
                      <li class="menu-header__item menu-dropdown__item">
-                        <a href="./skills.html" target="_blank" class="menu-header__link">Skills</a>
-                     </li>
-                     <li class="menu-header__item menu-dropdown__item">
                         <a href="./contacts.html" target="_blank" class="menu-header__link">Contacts</a>
                      </li>
                      <li class="menu-header__item menu-dropdown__item menu-dropdown__item--submenu">
@@ -144,7 +141,7 @@
                                     class="body-info__email body-info__email--icon-mail">valstudiodev25@gmail.com</a>
                                  <div class="body-info__location body-info__location--icon-location">Canada</div>
                                  <div class="body-info__schedulle body-info__schedulle--icon-briefcase">Full-time /
-                                    Freelancer
+                                    Part-time
                                  </div>
                                  <a target="_blank" href="https://github.com/valstudiodev"
                                     class="body-info__link body-info__link--icon-link">tkachenko@valentyn</a>
@@ -159,8 +156,9 @@
                                  </div>
                               </div>
                            </div>
-                           <button type="button" class="button-download button-download--icon-download">Download
-                              CV</button>
+                           <a href="/public/resume.pdf" class="button-download button-download--icon-download"
+                              download>Download
+                              CV</a>
                         </div>
                      </article>
                      <div class="hero__content content-hero">
@@ -180,9 +178,9 @@
                               <use href="/src/assets/icons/symbol-defs.svg#icon-p-open"></use>
                            </svg>
                            <div class="content-hero__text">
-                              <p>I help business grow by crafting amazing web experiences. If you’re looking for a
-                                 developer that likes to get stuff
-                                 done.
+                              <p>I build high-quality, responsive web interfaces focused on usability and performance.
+                                 Detail-oriented Front-End Developer who delivers clean, maintainable code and reliable
+                                 solutions.
                               </p>
                            </div>
                            <svg class="content-hero__teg-p">
@@ -214,17 +212,23 @@
                            <h3 class="content-about__tilte"></h3>
                            <div class="content-about__text">
                               <p><span>Hello!</span>
-                                 My name is Valentyn and I specialize in web developement that utilizes HTML, CSS and
-                                 JS.
+                                 My name is Valentyn. I am a Junior Front-End Developer focused on building clean,
+                                 responsive, and user-friendly interfaces.
+                                 I work with HTML, CSS/SCSS, and JavaScript, paying attention to structure, reusability,
+                                 and performance.
+                                 I enjoy turning designs into real products and improving UI through animations and
+                                 modern layout techniques.
+                                 Actively learning and improving my skills through real projects and continuous
+                                 practice.
                               </p>
-                              <p>I love turning ideas into clean and functional web experiences.</p>
+                              <!-- <p>I love turning ideas into clean and functional web experiences.</p>
                               <p>I focus on detail, balance, and smooth interaction in every interface I create.
                                  For me, design isn’t just about looks — it’s about how it feels and works.
                               </p>
                               <p>Striving to never stop learning and improving.
                                  When I’m not coding, you’ll probably find me playing basketball, enjoying nature,
                                  fishing,or diving into video games.
-                              </p>
+                              </p> -->
                            </div>
                            <svg class="content-about__teg">
                               <use href="/src/assets/icons/symbol-defs.svg#icon-p-closed"></use>
@@ -239,87 +243,64 @@
             </div>
          </section>
 
-         <section class="page__work work">
-            <div class="work__container">
-               <div class="work__block block-header block-header--anim" data-delay="100">
-                  <svg class="block-header__scroll mouse-scroll">
-                     <use href="src/assets/icons/symbol-defs.svg#icon-scroll"></use>
-                  </svg>
-                  <h2 class="block-header__title">Your <span>Website</span> <br>
-                     in 5 steps
-                  </h2>
-                  <div class="block-header__text">
-                     <p>The process ensures that I create a website tailored to your business needs.</p>
+         <section class="page__skills skills">
+            <div class="skills__container">
+               <div class="skills__inner">
+                  <div class="skills__top top-skills top-skills--anim" data-delay="100">
+                     <svg class="top-skills__scroll mouse-scroll">
+                        <use href="/src/assets/icons/symbol-defs.svg#icon-scroll"></use>
+                     </svg>
+                     <div class="top-skills__block">
+                        <h2 class="top-skills__title">Skills</h2>
+                        <div class="top-skills__text">
+                           <p>I am striving to never stop learning and improving.</p>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="skills__body body-skills body-skills--anim" data-delay="300">
+                     <div class="body-skills__inner">
+                        <article class="body-skills__item skill-item" data-delay="750">
+                           <svg class="skill-item__icon">
+                              <use href="src/assets/icons/symbol-defs.svg#icon-monitor"></use>
+                           </svg>
+                           <h4 class="skill-item__title">web developement</h4>
+                           <div class="skill-item__skills">
+                              <span>HTML</span>
+                              <span>CSS</span>
+                              <span>SCSS</span>
+                              <span>BEM</span>
+                              <span>JS</span>
+                           </div>
+                        </article>
+                        <div class="body-skills__lang lang-skill lang-skill--anim" data-threshold="0.2" data-step="250">
+                           <div class="lang-skill__wrap anim-child">
+                              <div class="lang-skill__item lang-skill__item--html">
+                                 <svg class="lang-skill__icon">
+                                    <use href="/src/assets/icons/symbol-defs.svg#icon-html"></use>
+                                 </svg>
+                              </div>
+                              <span class="lang-skill__title lang-skill__title--html">HTML</span>
+                           </div>
+                           <div class="lang-skill__wrap anim-child">
+                              <div class="lang-skill__item lang-skill__item--css">
+                                 <svg class="lang-skill__icon">
+                                    <use href="/src/assets/icons/symbol-defs.svg#icon-css"></use>
+                                 </svg>
+                              </div>
+                              <span class="lang-skill__title lang-skill__title--css">css</span>
+                           </div>
+                           <div class="lang-skill__wrap anim-child">
+                              <div class="lang-skill__item lang-skill__item--js">
+                                 <svg class="lang-skill__icon">
+                                    <use href="/src/assets/icons/symbol-defs.svg#icon-js"></use>
+                                 </svg>
+                              </div>
+                              <span class="lang-skill__title lang-skill__title--js">js</span>
+                           </div>
+                        </div>
+                     </div>
                   </div>
                </div>
-               <div class="work__items">
-                  <article class="item-step item-step--anim" data-threshold="0.5">
-                     <div class="item-step__inner item-step__inner--anim">
-                        <h3 class="item-step__title">Contact</h3>
-                        <div class="item-step__text">
-                           <p>You reach out with your idea or project.</p>
-                        </div>
-                        <ul class="item-step__list">
-                           <li class="item-step__item">We get to know each other better.</li>
-                           <li class="item-step__item">Send a short description or message about your idea.</li>
-                           <li class="item-step__item">Understand the goals you have for your website.</li>
-                        </ul>
-                     </div>
-                  </article>
-                  <article class="item-step item-step--anim">
-                     <div class="item-step__inner item-step__inner--anim">
-                        <h3 class="item-step__title">Discussion</h3>
-                        <div class="item-step__text">
-                           <p>We talk about goals, design vision, and technical details.</p>
-                        </div>
-                        <ul class="item-step__list">
-                           <li class="item-step__item">Define project structure and main features.</li>
-                           <li class="item-step__item">Discuss visual style, mood, and color palette</li>
-                           <li class="item-step__item">Agree on deadlines and workflow format.</li>
-                        </ul>
-                     </div>
-                  </article>
-                  <article class="item-step item-step--anim">
-                     <div class="item-step__inner item-step__inner--anim">
-                        <h3 class="item-step__title">Development</h3>
-                        <div class="item-step__text">
-                           <p>I build and optimize your website for performance and usability.</p>
-                        </div>
-                        <ul class="item-step__list">
-                           <li class="item-step__item">Turn design into a responsive and functional site.</li>
-                           <li class="item-step__item">Add animations, effects, and interactive elements.</li>
-                           <li class="item-step__item">Test on different devices and browsers.</li>
-                        </ul>
-                     </div>
-                  </article>
-                  <article class="item-step item-step--anim">
-                     <div class="item-step__inner item-step__inner--anim">
-                        <h3 class="item-step__title">Launch</h3>
-                        <div class="item-step__text">
-                           <p>You receive a ready, responsive, and well-structured website.</p>
-                        </div>
-                        <ul class="item-step__list">
-                           <li class="item-step__item">Final review and optimization for SEO & speed.</li>
-                           <li class="item-step__item">Upload files to hosting or help with deployment.</li>
-                           <li class="item-step__item">Make sure everything works perfectly.</li>
-                        </ul>
-                     </div>
-                  </article>
-                  <article class="item-step item-step--anim">
-                     <div class="item-step__inner item-step__inner--anim">
-                        <h3 class="item-step__title">Support</h3>
-                        <div class="item-step__text">
-                           <p>I stay in touch to make sure everything runs smoothly.</p>
-                        </div>
-                        <ul class="item-step__list">
-                           <li class="item-step__item">Monitor performance and fix possible bugs.</li>
-                           <li class="item-step__item">Apply updates or small improvements.</li>
-                           <li class="item-step__item">Stay available for future collaboration.</li>
-                        </ul>
-                     </div>
-                  </article>
-               </div>
-
             </div>
          </section>
 
